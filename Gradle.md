@@ -13,5 +13,10 @@ android {
         }
     }
     ...
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug_youtube
+        }
+    }
 }
 ```
