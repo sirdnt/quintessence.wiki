@@ -93,7 +93,10 @@ check branchs haven't merged
 git branch -r --no-merged <branch name> //local branch
 git branch -r --no-merged origin/<branch name> //remote branch
 ```
-
+Case branches deleted on remote but still exist on local
+```bash
+git remote prune origin (will remove all such stale branches)
+```
 #### Remove file already tracked by git on .gitignore
 ```bash
 git rm -r --cached .
