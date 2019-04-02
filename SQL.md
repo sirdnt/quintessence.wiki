@@ -32,7 +32,7 @@ PRIMARY KEY(UserID)
 * BLOB - "Binary Large Objects" and are used to store large amounts of binary data, such as images or other types of files. 
 * TEXT - Large amount of text data.
 
-Sample create user table
+#### Sample create user table
 ```SQL
 CREATE TABLE Users (
  id int ,
@@ -42,6 +42,31 @@ CREATE TABLE Users (
 );
 ```
 
+#### SQL Constraints
+* **SQL** constraints are used to specify rules for table data.
+* **NOT NULL** - Indicates that a column cannot contain any **NULL** value.
+* **UNIQUE** - Does not allow to insert a duplicate value in a column. The **UNIQUE** constraint maintains the uniqueness of a column in a table. More than one **UNIQUE** column can be used in a table.
+* **PRIMARY KEY** - Enforces the table to accept unique data for a specific column and this constraint create a unique index for accessing the table faster.
+* **CHECK** - Determines whether the value is valid or not from a logical expression.
+* **DEFAULT** - While inserting data into a table, if no value is supplied to a column, then the column gets the value set as **DEFAULT**.
+```SQL
+// this means that the name column disallows NULL values.
+name varchar(100) NOT NULL
+```
+Auto-increment allows a unique number to be generated when a new record is inserted into a table.
+By default, the starting value for **AUTO_INCREMENT** is 1, and it will increment by 1 for each new record.
+```SQL
+UserID int NOT NULL AUTO_INCREMENT, PRIMARY KEY (UserID)
+```
+Usage constraints
+```SQL
+CREATE TABLE Users (
+id int NOT NULL AUTO_INCREMENT,
+username varchar(40) NOT NULL, 
+password varchar(10) NOT NULL,
+PRIMARY KEY(id)
+);
+```
 
 ### SELECT (or get data from database)
 ```sql
@@ -132,6 +157,7 @@ DELETE  FROM people WHERE  id>5 AND  id<10;
 ```
 
 ## Intermediate
+
 #### WHERE clause is used to extract only those records that fulfill a specified criterion.
 ```SQL
 SELECT <column_list> FROM <table_name> WHERE condition;
@@ -170,6 +196,37 @@ SELECT * FROM customers WHERE City IN ('New York', 'Los Angeles', 'Chicago');
 SELECT * FROM customers WHERE City NOT IN ('New York', 'Los Angeles', 'Chicago'); // we don't want to select customers who's city in ('New York', 'Los Angeles', 'Chicago')
 
 ```
+
+### ALTER TABLE
+The **ALTER TABLE** command is used to add, delete, or modify columns in an existing table.
+We would also use the **ALTER TABLE** command to add and drop various constraints on an existing table.  
+**Adds** a new column named **DateOfBirth**:
+```SQL
+//All rows will have the default value in the newly added column, which, in this case, is NULL.
+ALTER TABLE People ADD DateOfBirth date;
+```
+**Delete** a new column named **DateOfBirth**:
+```SQL
+//The column, along with all of its data, will be completely removed from the table.
+ALTER TABLE People DROP COLUMN DateOfBirth;
+```
+**Rename** the column called FirstName to name.
+```SQL
+ALTER TABLE People CHANGE FirstName name varchar(100);
+```
+
+**Rename** the entire table using the RENAME command:
+```SQL
+RENAME TABLE People TO Users;
+```
+**Delete** the entire table, use the **DROP TABLE** command:
+```SQL
+//delete table named People
+DROP TABLE People;
+```
+
+
+
 ### CONCAT Function 
 ```SQL
 SELECT CONCAT(FirstName, ', ' , City) FROM customers; //-> result will be : "John, New York"
@@ -258,6 +315,44 @@ FROM table1 RIGHT OUTER JOIN table2
 ON table1.column_name = table2.column_name;
 ```
 
+### Views
+A **VIEW** is a virtual table that is based on the result-set of an SQL statement.Views allow us to:
+* Structure data in a way that users or classes of users find natural or intuitive.
+* Restrict access to the data in such a way that a user can see and (sometimes) modify exactly what they need and no more.
+* Summarize data from various tables and use it to generate reports.
+```SQL
+CREATE VIEW view_name AS
+SELECT column_name(s)
+FROM table_name
+WHERE condition;
+```
+**Create** a View: 
+```SQL
+// create a view that displays each employee's FirstName and Salary.
+CREATE VIEW List AS SELECT FirstName, Salary FROM  Employees;
+
+//query the List view as you would query an actual table.
+SELECT * FROM List;
+```
+**Update** a View
+```SQL
+CREATE OR REPLACE VIEW view_name AS
+SELECT column_name(s)
+FROM table_name
+WHERE condition;
+```
+```SQL
+CREATE OR REPLACE VIEW List AS
+SELECT FirstName, LastName, Salary
+FROM  Employees;
+```
+
+**Delete** a View
+```SQL
+// delete View with name List
+DROP VIEW List;
+```
+
 ### UNION 
 **UNION** combines multiple datasets into a single dataset, and removes any existing duplicates.
 //To use UNION columns in queries must be the same
@@ -295,3 +390,4 @@ SELECT ID, FirstName, LastName, City FROM Second;
 * When working with text columns, surround any text that appears in the statement with single quotation marks (').  
 `SELECT * FROM customers WHERE City = 'New York';`
 * The **OUTER** keyword is optional, and can be omitted.
+* Views are being updated dynamically
