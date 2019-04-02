@@ -2,6 +2,48 @@
 SQL stands for Structured Query Language.
 
 ## Basic
+
+### CREATE TABLE
+#### Syntax
+* size parameter specifies the maximum length of the table's column.
+```SQL
+CREATE TABLE table_name
+(
+column_name1 data_type(size),
+column_name2 data_type(size),
+column_name3 data_type(size),
+....
+columnN data_type(size)
+PRIMARY KEY(UserID)
+);
+```
+#### Data type
+* INT -A normal-sized integer that can be signed or unsigned.
+* FLOAT(M,D) - A floating-point number that cannot be unsigned. You can optionally define the display length (M) and the number of decimals (D).
+* DOUBLE(M,D) - A double precision floating-point number that cannot be unsigned. You can optionally define the display length (M) and the number of decimals (D). 
+
+* DATE - A date in YYYY-MM-DD format.
+* DATETIME - A date and time combination in YYYY-MM-DD HH:MM:SS format.
+* TIMESTAMP - A timestamp, calculated from midnight, January 1, 1970
+* TIME - Stores the time in HH:MM:SS format.
+
+* CHAR(M) - Fixed-length character string. Size is specified in parenthesis. Max 255 bytes.
+* VARCHAR(M) - Variable-length character string. Max size is specified in parenthesis.
+* BLOB - "Binary Large Objects" and are used to store large amounts of binary data, such as images or other types of files. 
+* TEXT - Large amount of text data.
+
+Sample create user table
+```SQL
+CREATE TABLE Users (
+ id int ,
+ username varchar (30),
+ password varchar(20),
+ PRIMARY KEY  (id)
+);
+```
+
+
+### SELECT (or get data from database)
 ```sql
 SHOW DATABASES; //command list databases manage by server
 SHOW TABLES; //command list tables manage in current selected database
@@ -31,6 +73,62 @@ SELECT customers.City FROM customers;
 SELECT * FROM customers ORDER BY FirstName; //default order result by ascending
 // ORDER BY multiple column
 SELECT * FROM customers ORDER BY LastName, Age; // order by priority LastName > Age
+```
+
+### INSERT
+* Make sure the order of the values is in the same order as the columns in the table.
+```SQL
+INSERT INTO table_name
+VALUES (value1, value2, value3,...);
+```
+Sample
+```SQL
+INSERT INTO Employees 
+VALUES (8, 'Anthony', 'Young', 35);
+```
+* Alternatively, we can specify the table's column names in the INSERT INTO statement:
+```SQL
+INSERT INTO table_name (column1, column2, column3, ...,columnN)  
+VALUES (value1, value2, value3,...valueN);
+```
+Sample
+```SQL
+INSERT INTO Employees (ID, FirstName, LastName, Age) 
+VALUES (8, 'Anthony', 'Young', 35);
+
+//Specific rows only so that age column will be insert with value = 0
+INSERT INTO Employees (ID, FirstName, LastName) 
+VALUES (9, 'Samuel', 'Clark');
+```
+
+### UPDATE
+```SQL
+//If we omit the WHERE clause, all records in the table will be updated!
+UPDATE table_name
+SET column1=value1, column2=value2, ...
+WHERE condition;
+```
+Sample
+```SQL
+// update salary for employee has ID = 1
+UPDATE Employees SET Salary=5000 WHERE ID=1;
+
+//Also we can update multiple columns
+UPDATE Employees SET Salary=5000, FirstName='Robert' WHERE ID=1;
+```
+
+### DELETE
+```SQL
+DELETE FROM table_name
+WHERE condition; 
+```
+
+```SQL
+// Remove 1 row from table where id = 1
+DELETE FROM Employees WHERE ID=1;
+
+// Remove rows in range with condition id > 5 && id < 10
+DELETE  FROM people WHERE  id>5 AND  id<10;
 ```
 
 ## Intermediate
@@ -130,6 +228,63 @@ SELECT MIN(Salary) AS Salary FROM employees;
 
 ## Advance
 
+### Joining tables
+```SQL
+//sample select id, name (from customers), name , amount (from orders) where order relate to customer by foreign key
+SELECT customers.ID, customers.Name, orders.Name, orders.Amount FROM customers, orders
+WHERE customers.ID=orders.Customer_ID ORDER BY customers.ID;
+```
+Give table nickname
+```SQL
+SELECT ct.ID, ct.Name, ord.Name, ord.Amount FROM customers AS ct, orders AS ord
+WHERE ct.ID=ord.Customer_ID ORDER BY ct.ID;
+```
+#### Type of join INNER JOIN, LEFT JOIN, RIGHT JOIN
+
+```SQL
+//the ON keyword for specifying the inner join condition.
+SELECT column_name(s) FROM table1 INNER JOIN table2 ON table1.column_name=table2.column_name;
+```
+The **LEFT JOIN** returns all rows from the left table, even if there are no matches in the right table. 
+```SQL
+SELECT table1.column1, table2.column2...
+FROM table1 LEFT OUTER JOIN table2
+ON table1.column_name = table2.column_name;
+```
+The **RIGHT JOIN** returns all rows from the right table, even if there are no matches in the left table.
+```SQL
+SELECT table1.column1, table2.column2...
+FROM table1 RIGHT OUTER JOIN table2
+ON table1.column_name = table2.column_name;
+```
+
+### UNION 
+**UNION** combines multiple datasets into a single dataset, and removes any existing duplicates.
+//To use UNION columns in queries must be the same
+```SQL
+SELECT column_name(s) FROM table1
+UNION
+SELECT column_name(s) FROM table2;
+```
+Sample
+```SQL
+SELECT ID, FirstName, LastName, City FROM First
+UNION
+SELECT ID, FirstName, LastName, City FROM Second;
+```
+// If columns don't match exactly across all queries, we can use a NULL (or any other) value such as:
+```SQL
+SELECT FirstName, LastName, Company FROM businessContacts
+UNION
+SELECT FirstName, LastName, **NULL** FROM otherContacts;
+```
+**UNION ALL** combines multiple datasets into one dataset, but does not remove duplicate rows. 
+```SQL
+SELECT ID, FirstName, LastName, City FROM First
+UNION ALL
+SELECT ID, FirstName, LastName, City FROM Second;
+```
+
 
 ## Note
 * sql is case insensitive.
@@ -139,3 +294,4 @@ SELECT MIN(Salary) AS Salary FROM employees;
 * Using "fully qualified name" (pattern table.column) is especially useful when working with multiple tables that may share the same column names.
 * When working with text columns, surround any text that appears in the statement with single quotation marks (').  
 `SELECT * FROM customers WHERE City = 'New York';`
+* The **OUTER** keyword is optional, and can be omitted.
