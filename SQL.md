@@ -18,19 +18,19 @@ PRIMARY KEY(UserID)
 );
 ```
 #### Data type
-* INT -A normal-sized integer that can be signed or unsigned.
-* FLOAT(M,D) - A floating-point number that cannot be unsigned. You can optionally define the display length (M) and the number of decimals (D).
-* DOUBLE(M,D) - A double precision floating-point number that cannot be unsigned. You can optionally define the display length (M) and the number of decimals (D). 
+* **INT** -A normal-sized integer that can be signed or unsigned.
+* **FLOAT**(M,D) - A floating-point number that cannot be unsigned. You can optionally define the display length (M) and the number of decimals (D).
+* **DOUBLE**(M,D) - A double precision floating-point number that cannot be unsigned. You can optionally define the display length (M) and the number of decimals (D). 
 
-* DATE - A date in YYYY-MM-DD format.
-* DATETIME - A date and time combination in YYYY-MM-DD HH:MM:SS format.
-* TIMESTAMP - A timestamp, calculated from midnight, January 1, 1970
-* TIME - Stores the time in HH:MM:SS format.
+* **DATE** - A date in YYYY-MM-DD format.
+* **DATETIME** - A date and time combination in YYYY-MM-DD HH:MM:SS format.
+* **TIMESTAMP** - A timestamp, calculated from midnight, January 1, 1970
+* **TIME** - Stores the time in HH:MM:SS format.
 
-* CHAR(M) - Fixed-length character string. Size is specified in parenthesis. Max 255 bytes.
-* VARCHAR(M) - Variable-length character string. Max size is specified in parenthesis.
-* BLOB - "Binary Large Objects" and are used to store large amounts of binary data, such as images or other types of files. 
-* TEXT - Large amount of text data.
+* **CHAR**(M) - Fixed-length character string. Size is specified in parenthesis. Max 255 bytes.
+* **VARCHAR**(M) - Variable-length character string. Max size is specified in parenthesis.
+* **BLOB** - "Binary Large Objects" and are used to store large amounts of binary data, such as images or other types of files. 
+* **TEXT** - Large amount of text data.
 
 #### Sample create user table
 ```SQL
@@ -382,7 +382,7 @@ SELECT ID, FirstName, LastName, City FROM Second;
 
 
 ## Note
-* sql is case insensitive.
+* SQL is case insensitive.
 * A single SQL statement can be placed on one or more text lines.
 * multiple SQL statements can be combined on a single text line.
 * White spaces and multiple lines are ignored in SQL.
